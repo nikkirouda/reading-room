@@ -378,7 +378,7 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
       const r = await fetch('https://gutendex.com/books/?languages=en&search=' + encodeURIComponent(q), { signal: ctl.signal }); clearTimeout(t);
       const j = await r.json();
       if ($('#cat-in').value.trim() !== q) return;
-      const rows = (j.results || []).slice(0, 20);
+      const rows = (j.results || []).filter(b => b && /^\d{1,7}$/.test(String(b.id)) && Array.isArray(b.authors)).slice(0, 20);  // the catalogue is data: ids must be numbers (security pass 2026-12-15)
       sum.textContent = j.count ? j.count + ' in the catalogue' + (j.count > rows.length ? ', first ' + rows.length + ' shown.' : '.') : 'Nothing in the catalogue matches that.';
       out.innerHTML = rows.map(b => {
         const on = state.shelf.find(x => x.id === b.id); const au = b.authors.map(x => x.name).join('; ');
